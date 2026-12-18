@@ -20,21 +20,15 @@ With Docker, build and run the single service, then open it in a browser:
 
 ```bash
 docker compose up --build
-```
-
-Open http://localhost:8000 in your browser and upload a slide image there.
-The frontend is served by the same FastAPI process, so there is one service
-and one address.
-
-To run without Docker instead:
-
-```bash
+# or, without Docker:
 ./setup.sh
 source venv/bin/activate
 uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 ```
 
-`setup.sh` creates a virtual environment, installs
+Open http://localhost:8000 in your browser and upload a slide image there.
+The frontend is served by the same FastAPI process, so there is one service
+and one address. `setup.sh` creates a virtual environment, installs
 `backend/requirements.txt`, and runs the backend tests. On Windows use
 `setup.bat` in place of `setup.sh`.
 
